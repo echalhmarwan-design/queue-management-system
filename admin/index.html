@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2>Queue System</h2>
+
+        <nav>
+            <ul>
+                <li><a href="#dashboard" class="active">Dashboard</a></li>
+                <li><a href="#agents">Agents</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#counters">Counters</a></li>
+                <li><a href="#settings">Settings</a></li>
+            </ul>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="header">
+            <h1>Administrator Dashboard</h1>
+            <p>Welcome, Administrator!</p>
+        </header>
+
+        <!-- Dashboard -->
+        <section class="content" id="dashboard">
+
+            <h2>Dashboard Overview</h2>
+            <p>Here is the current system status.</p>
+
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <h3>Total Visitors</h3>
+                    <p class="stat-number" id="totalVisitors">150</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Active Agents</h3>
+                    <p class="stat-number" id="activeAgents">2</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Waiting Tickets</h3>
+                    <p class="stat-number" id="waitingTickets">12</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Available Counters</h3>
+                    <p class="stat-number" id="availableCounters">4</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Agents Management -->
+        <section class="agents-section" id="agents">
+
+            <div class="section-header">
+                <h2>Manage Agents</h2>
+                <p>Add, view and manage your agents.</p>
+            </div>
+
+            <div class="agent-form">
+
+                <h3>Add New Agent</h3>
+
+                <form id="agentForm">
+
+                    <input
+                        type="text"
+                        id="agentName"
+                        placeholder="Agent name"
+                        required
+                    >
+
+                    <input
+                        type="email"
+                        id="agentEmail"
+                        placeholder="Agent email"
+                        required
+                    >
+
+                    <button type="submit">Add Agent</button>
+
+                </form>
+
+            </div>
+
+            <div class="agents-table-container">
+
+                <h3>Agents List</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="agentsList"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
