@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Queue Management - Login</title>
+  <link rel="stylesheet" href="assets/css/login.css">
+</head>
+<body>
+  <main class="login-container">
+    <section class="login-card">
+      <div class="logo">Q</div>
+      <h1>Welcome Back</h1>
+      <p class="subtitle">Sign in to your account</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email"
+                 placeholder="you@example.com" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password"
+                 placeholder="Enter your password"
+                 autocomplete="current-password" required>
+        </div>
+        <p id="errorMessage" role="alert" aria-live="polite"></p>
+        <button type="submit" id="loginButton">Login</button>
+      </form>
+
+      <p class="footer-text">Queue Management System</p>
+    </section>
+  </main>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>
