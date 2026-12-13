@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appels des tickets · Smart Queue</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="board-header">
+    <div class="board-brand">
+        <span class="brand-mark" aria-hidden="true">Q</span>
+        <div>
+            <p class="brand-name">Smart Queue</p>
+            <p class="brand-sub">Salle d'attente · Waiting room</p>
+        </div>
+    </div>
+
+    <div class="board-tools">
+        <time id="clock" class="clock" aria-label="Heure actuelle">--:--</time>
+        <button type="button" class="tool-btn" id="soundToggle" aria-pressed="false">
+            <span aria-hidden="true">🔔</span>
+            <span id="soundLabel">Activer le son</span>
+        </button>
+        <button type="button" class="tool-btn" id="fullscreenToggle">
+            <span aria-hidden="true">⛶</span>
+            <span>Plein écran</span>
+        </button>
+    </div>
+</header>
+
+<main class="board-main">
+    <div class="board-heading">
+        <h1>Appels des tickets</h1>
+        <p>Merci de vous présenter au guichet indiqué · Please go to the counter shown</p>
+    </div>
+
+    <p id="boardStatus" class="board-status" role="status" aria-live="polite" hidden></p>
+
+    <ol id="boardList" class="board-list" aria-live="polite" aria-relevant="additions text">
+        <li class="call-card placeholder">
+            <span class="load-text">Chargement des appels…</span>
+        </li>
+    </ol>
+</main>
+
+<footer class="board-footer">
+    <p>Les 5 derniers appels du jour · Last 5 calls of the day</p>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>

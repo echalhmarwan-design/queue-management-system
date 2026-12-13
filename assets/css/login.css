@@ -1,0 +1,269 @@
+/* ==========================================================================
+   Smart Queue - login page (shared blue theme #2455a4)
+   ========================================================================== */
+:root {
+    --blue: #2455a4;
+    --blue-dark: #173c78;
+    --blue-light: #e8f0fd;
+    --text: #1d2733;
+    --muted: #5b6878;
+    --border: #c9d4e3;
+    --danger: #b3261e;
+    --danger-bg: #fdecea;
+    --radius: 12px;
+    --shadow: 0 10px 30px rgba(23, 47, 84, 0.15);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.16), transparent 40%),
+        linear-gradient(140deg, #1b407e 0%, var(--blue) 48%, #3a6cbd 100%);
+}
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.65rem 1rem;
+    background: #fff;
+    color: var(--blue-dark);
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+.login-layout {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 2.25rem 2rem 1.75rem;
+}
+
+.brand-row {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 1.6rem;
+}
+
+.brand-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+.brand-name {
+    font-weight: 700;
+    color: var(--blue-dark);
+    letter-spacing: 0.02em;
+}
+
+h1 {
+    margin: 0 0 0.35rem;
+    font-size: 1.65rem;
+    color: var(--text);
+}
+
+.subtitle {
+    margin: 0 0 1.6rem;
+    color: var(--muted);
+    font-size: 0.98rem;
+}
+
+.form-group {
+    margin-bottom: 1.1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+    font-size: 0.93rem;
+}
+
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 0.8rem 0.9rem;
+    font: inherit;
+    color: var(--text);
+    background: #fbfcfe;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="email"]:hover,
+input[type="password"]:hover {
+    border-color: #9fb2cc;
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus {
+    outline: 2px solid transparent; /* replaced by the box-shadow below */
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(36, 85, 164, 0.18);
+    background: #fff;
+}
+
+/* Inputs flagged by the browser's native validation also get a clear ring. */
+input:user-invalid {
+    border-color: var(--danger);
+}
+
+.form-error {
+    min-height: 1.3rem;
+    margin: 0 0 0.9rem;
+    color: var(--danger);
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.form-error:empty {
+    min-height: 1.3rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 0;
+    border-radius: 9px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0.85rem 1.2rem;
+    transition: background 0.15s ease, transform 0.05s ease;
+}
+
+.btn-primary {
+    background: var(--blue);
+    color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--blue-dark);
+}
+
+.btn-primary:focus-visible {
+    outline: 3px solid rgba(36, 85, 164, 0.45);
+    outline-offset: 2px;
+}
+
+.btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn-spinner {
+    display: none;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+.btn.loading .btn-spinner {
+    display: inline-block;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.login-links {
+    margin: 1.4rem 0 0;
+    text-align: center;
+    font-size: 0.86rem;
+    color: var(--muted);
+}
+
+.login-links a {
+    color: var(--blue);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-links a:hover {
+    text-decoration: underline;
+}
+
+.login-links a:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+.login-footer {
+    padding: 1rem;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.82rem;
+}
+
+.login-footer p {
+    margin: 0;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 1.7rem 1.25rem 1.4rem;
+    }
+
+    h1 {
+        font-size: 1.45rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

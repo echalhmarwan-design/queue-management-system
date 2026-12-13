@@ -1,0 +1,7 @@
+# Apache protection for XAMPP and other Apache installs.
+# Docker uses docker/apache-security.conf instead (AllowOverride is disabled there).
+Options -Indexes
+
+<FilesMatch "(^\.|\.(md|sql|ya?ml|ini|conf|zip|log|bak|ps1)$|^Dockerfile$|^docker-compose\.ya?ml$)">
+    Require all denied
+</FilesMatch>

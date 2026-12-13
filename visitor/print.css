@@ -1,0 +1,123 @@
+/* ==========================================================================
+   Print stylesheet for the visitor ticket.
+   Only the ticket sheet is printed, large enough to be read at the counter.
+   ========================================================================== */
+@page {
+    size: A5 portrait;
+    margin: 12mm;
+}
+
+* {
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+body {
+    background: #fff !important;
+    color: #000 !important;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Hide everything except the ticket card. */
+header,
+footer,
+.site-header,
+.site-footer,
+.skip-link,
+#message,
+.section,
+.section-head,
+.services,
+.selection-area,
+.information,
+.ticket-actions,
+.alert {
+    display: none !important;
+}
+
+.container,
+main {
+    display: block !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.ticket-card {
+    display: block !important;
+    margin: 0 auto !important;
+    padding: 8mm !important;
+    border: 2px solid #000 !important;
+    border-radius: 0 !important;
+    max-width: 130mm !important;
+}
+
+.ticket-card[hidden] {
+    display: none !important;
+}
+
+.ticket-sheet {
+    text-align: center !important;
+}
+
+.ticket-kicker {
+    color: #000 !important;
+    font-size: 10pt !important;
+}
+
+.ticket-number {
+    color: #000 !important;
+    font-size: 52pt !important;
+    line-height: 1.05 !important;
+    margin: 2mm 0 !important;
+}
+
+.ticket-service {
+    color: #000 !important;
+    font-size: 14pt !important;
+    margin-bottom: 6mm !important;
+}
+
+.ticket-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 3mm !important;
+    text-align: start !important;
+}
+
+.ticket-field {
+    background: #fff !important;
+    border: 1px solid #000 !important;
+    border-radius: 0 !important;
+    padding: 3mm !important;
+}
+
+.ticket-label {
+    color: #000 !important;
+    font-size: 8pt !important;
+}
+
+.ticket-field strong {
+    color: #000 !important;
+    font-size: 12pt !important;
+}
+
+.status-pill {
+    background: #fff !important;
+    color: #000 !important;
+    padding: 0 !important;
+}
+
+.ticket-notice {
+    background: #fff !important;
+    color: #000 !important;
+    border: 1px dashed #000 !important;
+    margin-top: 5mm !important;
+    font-size: 10pt !important;
+}
+
+.ticket-time {
+    color: #000 !important;
+    font-size: 8pt !important;
+    margin-top: 4mm !important;
+}

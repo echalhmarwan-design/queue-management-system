@@ -1,0 +1,413 @@
+/* ==========================================================================
+   Waiting-room display - large, high-contrast blue theme
+   ========================================================================== */
+:root {
+    --blue: #2455a4;
+    --blue-dark: #102a52;
+    --blue-deep: #0b1f3d;
+    --card: #ffffff;
+    --text: #101c2c;
+    --muted: #5b6878;
+    --green: #1f7a43;
+    --green-bg: #e7f6ec;
+    --amber: #8a5a00;
+    --red: #b3261e;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    color: #fff;
+    background:
+        radial-gradient(circle at 80% 0%, rgba(58, 108, 189, 0.55), transparent 45%),
+        linear-gradient(160deg, var(--blue-deep) 0%, var(--blue-dark) 55%, #173c78 100%);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+.board-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding: 1.1rem 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.board-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.brand-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--blue-dark);
+    font-size: 1.7rem;
+    font-weight: 800;
+}
+
+.brand-name {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.brand-sub {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.82rem;
+}
+
+.board-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+}
+
+.clock {
+    font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+    padding-inline-end: 0.6rem;
+}
+
+.tool-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 46px;
+    padding: 0.55rem 0.95rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.tool-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.tool-btn.on {
+    background: #fff;
+    color: var(--blue-dark);
+    border-color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Main board
+   -------------------------------------------------------------------------- */
+.board-main {
+    flex: 1;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem 1rem;
+}
+
+.board-heading {
+    text-align: center;
+    margin-bottom: 1.25rem;
+}
+
+.board-heading h1 {
+    margin: 0 0 0.3rem;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+}
+
+.board-heading p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: clamp(0.9rem, 1.3vw, 1.1rem);
+}
+
+.board-status {
+    max-width: 900px;
+    margin: 0 auto 1rem;
+    padding: 0.7rem 1rem;
+    text-align: center;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+}
+
+.board-status.info {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.board-status.new {
+    background: #fff;
+    color: var(--green);
+    border: 2px solid #7dd3a0;
+}
+
+.board-status.offline {
+    background: #7f1d1d;
+    border: 1px solid #f3b4ae;
+}
+
+.board-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.55rem, 1vw, 0.9rem);
+}
+
+/* --------------------------------------------------------------------------
+   Call cards
+   -------------------------------------------------------------------------- */
+.call-card {
+    display: grid;
+    grid-template-columns: minmax(160px, 0.8fr) minmax(220px, 1.2fr) auto;
+    align-items: center;
+    gap: clamp(0.8rem, 2vw, 1.8rem);
+    background: var(--card);
+    color: var(--text);
+    border-inline-start: 10px solid #cfd9e7;
+    border-radius: 12px;
+    padding: clamp(0.6rem, 1.1vw, 1rem) clamp(0.9rem, 1.8vw, 1.6rem);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.board-list > .call-card:first-child {
+    border-inline-start-color: var(--green);
+    background: linear-gradient(90deg, #ffffff 0%, #f2fbf5 100%);
+}
+
+.call-ticket {
+    font-size: clamp(2.3rem, 5.6vw, 5rem);
+    line-height: 1;
+    font-weight: 800;
+    color: var(--blue-dark);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+}
+
+.board-list > .call-card:first-child .call-ticket {
+    font-size: clamp(3rem, 7vw, 6.2rem);
+    color: var(--green);
+}
+
+.call-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+}
+
+.call-label {
+    color: var(--muted);
+    font-size: clamp(0.68rem, 1vw, 0.8rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.call-counter {
+    font-size: clamp(1.35rem, 2.6vw, 2.2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--text);
+}
+
+.call-service {
+    color: var(--muted);
+    font-size: clamp(0.85rem, 1.3vw, 1.05rem);
+}
+
+.call-right {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+.call-state {
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+    font-size: clamp(0.7rem, 0.9vw, 0.82rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.state-called { background: var(--green-bg); color: var(--green); }
+.state-served { background: #eef1f5; color: #475569; }
+.state-absent { background: #fff4d6; color: var(--amber); }
+
+.call-time {
+    font-size: clamp(1rem, 1.6vw, 1.35rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--blue-dark);
+}
+
+.new-badge {
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--green);
+    color: #fff;
+    font-size: clamp(0.68rem, 0.9vw, 0.8rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    animation: badgePulse 1.4s ease-in-out infinite;
+}
+
+.call-card.is-new {
+    animation: cardPulse 1.6s ease-in-out 3;
+}
+
+.call-card.empty {
+    display: block;
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.6vw, 1.3rem);
+    font-weight: 600;
+    border-inline-start-color: #cfd9e7;
+}
+
+.board-list .placeholder .load-text {
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.board-footer {
+    padding: 0.8rem 2rem 1.1rem;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.82rem;
+}
+
+.board-footer p {
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Animations
+   -------------------------------------------------------------------------- */
+@keyframes cardPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(31, 122, 67, 0.45), 0 8px 24px rgba(0, 0, 0, 0.22); }
+    55%  { box-shadow: 0 0 0 18px rgba(31, 122, 67, 0), 0 8px 24px rgba(0, 0, 0, 0.22); }
+    100% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22); }
+}
+
+@keyframes badgePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+}
+
+/* Offline state keeps the last data visible but dims it slightly. */
+body.offline .board-list {
+    opacity: 0.55;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+    .board-header,
+    .board-main {
+        padding-inline: 1rem;
+    }
+
+    .call-card {
+        grid-template-columns: minmax(120px, 0.7fr) 1fr auto;
+        gap: 0.8rem;
+    }
+
+    .call-right {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.4rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .board-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+    }
+
+    .board-tools {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .call-card {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "ticket right"
+            "details details";
+        row-gap: 0.5rem;
+    }
+
+    .call-ticket { grid-area: ticket; }
+    .call-details { grid-area: details; }
+    .call-right {
+        grid-area: right;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .call-time {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

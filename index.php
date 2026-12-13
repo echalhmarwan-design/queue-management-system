@@ -1,24 +1,34 @@
 <?php
 declare(strict_types=1);
 
-session_start();
+require_once __DIR__ . '/config.php';
 
-if (!isset($_SESSION["user_id"], $_SESSION["role"])) {
-    header("Location: login.html");
-    exit;
+$user = current_user();
+
+if ($user === null) {
+    redirect('login.html');
 }
 
-if ($_SESSION["role"] === "admin") {
-    header("Location: admin/index.php");
-    exit;
+if ($user['role'] === 'admin') {
+    redirect('admin/index.php');
 }
 
-if ($_SESSION["role"] === "agent") {
-    header("Location: agent/index.php");
-    exit;
+if ($user['role'] === 'agent') {
+    redirect('agent/index.php');
 }
 
+// Unknown role: destroy the broken session and go back to login.
 $_SESSION = [];
+if (ini_get('session.use_cookies')) {
+    $params = session_get_cookie_params();
+    setcookie(session_name(), '', [
+        'expires'  => time() - 42000,
+        'path'     => $params['path'],
+        'domain'   => $params['domain'],
+        'secure'   => (bool)$params['secure'],
+        'httponly' => (bool)$params['httponly'],
+        'samesite' => $params['samesite'] ?? 'Lax',
+    ]);
+}
 session_destroy();
-header("Location: login.html");
-exit;
+redirect('login.html');

@@ -1,0 +1,18 @@
+# Build context exclusions: keep secrets, docs and generated archives out of
+# the application image. database.sql is mounted into the database container
+# by docker-compose.yml instead of being copied into the web root.
+
+.git
+.gitignore
+.env
+.env.*
+*.md
+database.sql
+tests
+*.zip
+*.log
+docker-compose*.yml
+docker-compose*.yaml
+Dockerfile
+Thumbs.db
+.DS_Store

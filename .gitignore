@@ -1,0 +1,10 @@
+# Local secrets and generated files
+.env
+*.zip
+DELIVERY.md
+
+# OS/editor files
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/

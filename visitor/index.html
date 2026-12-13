@@ -1,66 +1,140 @@
-
 <!DOCTYPE html>
-<html lang="fr
+<html lang="fr" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestion des Files d'Attente</title>
+    <title>Smart Queue — Gestion des files d'attente</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
-    <!-- HEADER -->
-    <header>
-        <h1>Smart Queue</h1>
-        <p>Bienvenue dans notre système de gestion des files d'attente</p>
-    </header>
-    <!-- CONTENU PRINCIPAL -->
-    <main>
-        <h2>Choisissez votre service</h2>
-        <div class="services">
-            <div class="service" onclick="selectService('A', this)">
-                <h3>Information</h3>
-                <p>Renseignements généraux</p>
+
+<a class="skip-link" href="#main" data-i18n="skipLink">Aller au contenu</a>
+
+<header class="site-header">
+    <div class="header-top">
+        <div class="brand">
+            <span class="brand-mark" aria-hidden="true">Q</span>
+            <span class="brand-name">Smart Queue</span>
+        </div>
+
+        <div class="lang-switch" role="group" aria-label="Langue / Language / اللغة" data-i18n-aria-label="languageLabel">
+            <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
+            <button type="button" data-lang="ar" aria-pressed="false">AR</button>
+        </div>
+    </div>
+
+    <div class="hero">
+        <h1 data-i18n="heroTitle">Bienvenue dans notre système de gestion des files d'attente</h1>
+        <p data-i18n="heroSubtitle">Choisissez un service, prenez un ticket et suivez votre position en temps réel.</p>
+    </div>
+</header>
+
+<main id="main" class="container">
+
+    <div id="message" class="alert" role="status" aria-live="polite" hidden></div>
+
+    <!-- SERVICE SELECTION -->
+    <section class="section" aria-labelledby="chooseServiceTitle">
+        <div class="section-head">
+            <div>
+                <h2 id="chooseServiceTitle" data-i18n="chooseService">Choisissez votre service</h2>
+                <p class="muted" data-i18n="chooseServiceHelp">Touchez une carte pour la sélectionner.</p>
             </div>
-            <div class="service" onclick="selectService('B', this)">
-                <h3>Paiement</h3>
-                <p>Services de paiement</p>
+            <button type="button" class="btn btn-ghost btn-small" id="refreshButton" data-i18n="refresh">
+                Actualiser
+            </button>
+        </div>
+
+        <p id="servicesLoading" class="muted" data-i18n="loading">Chargement des services…</p>
+        <p id="noServices" class="alert alert-info" data-i18n="noServices" hidden>
+            Aucun service n'est disponible pour le moment. Merci de patienter.
+        </p>
+
+        <div id="servicesList" class="services" role="list" aria-live="polite"></div>
+
+        <div class="selection-area">
+            <button type="button" id="ticketButton" class="btn btn-primary btn-large" disabled>
+                <span data-i18n="takeTicket">Obtenir un ticket</span>
+            </button>
+            <p id="selectionHint" class="hint" data-i18n="selectHint">
+                Sélectionnez d'abord un service.
+            </p>
+        </div>
+    </section>
+
+    <!-- TICKET -->
+    <section id="ticketPanel" class="ticket-card" aria-labelledby="ticketTitle" hidden>
+        <h2 id="ticketTitle" class="sr-only" data-i18n="yourTicket">Votre ticket</h2>
+
+        <div class="ticket-sheet" id="printArea">
+            <p class="ticket-kicker" data-i18n="yourTicket">Votre ticket</p>
+            <p class="ticket-number" id="ticketNumber">---</p>
+            <p class="ticket-service" id="ticketService">—</p>
+
+            <div class="ticket-grid">
+                <div class="ticket-field">
+                    <span class="ticket-label" data-i18n="statusLabel">Statut</span>
+                    <strong id="ticketStatusValue" aria-live="polite">—</strong>
+                </div>
+                <div class="ticket-field">
+                    <span class="ticket-label" data-i18n="positionLabel">Position</span>
+                    <strong id="ticketPosition" aria-live="polite">—</strong>
+                </div>
+                <div class="ticket-field">
+                    <span class="ticket-label" data-i18n="estimatedLabel">Attente estimée</span>
+                    <strong id="ticketEstimate">—</strong>
+                </div>
+                <div class="ticket-field">
+                    <span class="ticket-label" data-i18n="counterLabel">Guichet</span>
+                    <strong id="ticketCounter">—</strong>
+                </div>
             </div>
-            <div class="service" onclick="selectService('C', this)">
-                <h3>Inscription</h3>
-                <p>Inscription et dossiers</p>
+
+            <p id="ticketNotice" class="ticket-notice" hidden></p>
+            <p class="ticket-time" id="ticketTime"></p>
+        </div>
+
+        <div class="ticket-actions">
+            <button type="button" class="btn btn-primary" id="printButton" data-i18n="printTicket">
+                Imprimer le ticket
+            </button>
+            <button type="button" class="btn btn-danger" id="cancelButton" data-i18n="cancelTicket">
+                Annuler le ticket
+            </button>
+            <button type="button" class="btn btn-primary" id="newTicketButton" data-i18n="newTicket" hidden>
+                Prendre un nouveau ticket
+            </button>
+        </div>
+    </section>
+
+    <!-- LIVE INFORMATION -->
+    <section class="section information" aria-labelledby="infoTitle">
+        <h2 id="infoTitle" data-i18n="queueInfo">Informations sur la file</h2>
+        <p id="infoServiceName" class="muted">&nbsp;</p>
+
+        <div class="info-box">
+            <div class="info-card">
+                <p data-i18n="waitingNow">Personnes en attente</p>
+                <h3 id="waitingCount">—</h3>
+            </div>
+            <div class="info-card">
+                <p data-i18n="openCountersLabel">Guichets ouverts</p>
+                <h3 id="openCounters">—</h3>
             </div>
         </div>
-        <button id="ticketButton" onclick="generateTicket()" disabled>
-            Obtenir un ticket
-        </button>
-        <!-- TICKET -->
-        <div class="ticket">
-            <h2>Votre ticket</h2>
-            <p id="ticketNumber">---</p>
-            <p id="serviceName">Aucun service sélectionné</p>
-            <p>Statut : <span id="status">En attente</span></p>
-        </div
-        <!-- INFORMATIONS -->
-        <div class="information">
-            <h2>Informations sur la file</h2>
-            <div class="info-box">
-                <div>
-                    <p>Personnes en attente</p>
-                    <h3 id="waitingCount">0</h3>
-                </div>
-                <div>
-                    <p>Ticket actuellement appelé</p>
-                    <h3 id="currentTicket">---</h3>
-                </div>
-            </div>
-        </div>
-    </main>
-    <!-- FOOTER -->
-    <footer>
-        <p>© 2026 Smart Queue - Tous droits réservés</p>
-    </footer>
-    <script src="script.js"></script>
+
+        <p class="hint" data-i18n="liveHint">
+            Les informations se mettent à jour automatiquement toutes les quelques secondes.
+        </p>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p><span>&copy; 2026 Smart Queue</span> — <span data-i18n="footerText">Tous droits réservés</span></p>
+</footer>
+
+<script src="script.js" defer></script>
 </body>
 </html>
-
-
