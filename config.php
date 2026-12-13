@@ -28,6 +28,13 @@ function env_or(string $name, string $default = ''): string
     return ($value === false || $value === '') ? $default : $value;
 }
 
+/* Optional per-deployment credentials that stay out of git.
+   Copy config.local.php.example to config.local.php on the server and fill it in;
+   it simply calls putenv('DB_...'), which env_or() picks up below. */
+if (is_file(__DIR__ . '/config.local.php')) {
+    require __DIR__ . '/config.local.php';
+}
+
 define('DB_HOST',         env_or('DB_HOST', '127.0.0.1'));
 define('DB_PORT',         (int)env_or('DB_PORT', '3306'));
 define('DB_NAME',         env_or('DB_NAME', 'queue_management'));

@@ -1,5 +1,6 @@
 # Local secrets and generated files
 .env
+config.local.php
 *.zip
 DELIVERY.md
 

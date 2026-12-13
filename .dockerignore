@@ -6,8 +6,10 @@
 .gitignore
 .env
 .env.*
+config.local.php
 *.md
 database.sql
+database-hosting.sql
 tests
 *.zip
 *.log

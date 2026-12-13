@@ -1,0 +1,17 @@
+<?php
+declare(strict_types=1);
+
+/* --------------------------------------------------------------------------
+   Copy this file to config.local.php on the hosting server, then replace the
+   placeholder values with the ones from your host's control panel.
+   config.local.php is gitignored, so your database password never reaches
+   GitHub. config.php loads this file automatically when it exists.
+   -------------------------------------------------------------------------- */
+
+putenv('DB_HOST=sqlXXX.infinityfree.com');   // MySQL host from the panel
+putenv('DB_NAME=if0_XXXXXXXX_queue');        // database name
+putenv('DB_USER=if0_XXXXXXXX');              // database user
+putenv('DB_PASS=CHANGE-ME');                 // database password
+
+putenv('APP_TIMEZONE=Europe/Paris');
+putenv('APP_PRODUCTION=true');

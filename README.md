@@ -259,6 +259,24 @@ falls back to the XAMPP defaults when they are absent.
 - For production, terminate HTTPS at a reverse proxy or add a TLS-enabled proxy container,
   set `APP_PRODUCTION=true`, and use strong unique passwords.
 
+### Free PHP hosting (InfinityFree, AwardSpace, ...)
+
+Shared PHP hosting is the cheapest way to give the site a public URL (Vercel cannot run
+PHP/MySQL). Docker is not involved:
+
+1. In the host's control panel, create a database and note the host, database name, user and
+   password.
+2. Import `database-hosting.sql` with phpMyAdmin. It is the same schema as `database.sql`
+   but without the `CREATE DATABASE` / `USE` lines, which shared hosts reject.
+3. Upload the application files into the web root (`htdocs/` or `public_html/`).
+4. Copy `config.local.php.example` to `config.local.php` and fill in the four database
+   values. `config.local.php` is gitignored, so the password never reaches GitHub;
+   `config.php` loads it automatically when present.
+5. Open the public URL and run `setup.php` to create the first administrator.
+
+`database-hosting.sql` and the deploy ZIP are produced from the same source; there is no
+separate code branch.
+
 ---
 
 ## 4. What each page does
