@@ -681,3 +681,12 @@ a:focus-visible {
         transition-duration: 0.01ms !important;
     }
 }
+/* Visitor touch and selection feedback */
+.service-card:active {
+    transform: scale(0.99);
+}
+
+::selection {
+    background: var(--blue);
+    color: #fff;
+}
