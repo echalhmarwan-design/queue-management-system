@@ -707,6 +707,7 @@
                 renderTicket(options);
 
                 if (oldStatus && oldStatus !== ticket.status && ticket.status === 'called') {
+                   if (navigator.vibrate) { navigator.vibrate([200, 100, 200]); }
                     showMessage(
                         ticket.counter_name
                             ? t('calledNotice', { counter: ticket.counter_name })
